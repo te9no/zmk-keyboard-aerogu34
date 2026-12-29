@@ -1,73 +1,96 @@
+# Every revision is pinned so that a build can be reproduced.
 manifest:
-  defaults:
-    revision: main
-  remotes:
-    - name: cormoran
-      url-base: https://github.com/cormoran
-    - name: sekigon-gonnoc
-      url-base: https://github.com/sekigon-gonnoc
-    - name: caksoylar
-      url-base: https://github.com/caksoylar
-    - name: prospector
-      url-base: https://github.com/t-ogura
   projects:
-    # ZMK: cormoran fork, main+dya = ZMK main (Zephyr 4.1) base with DYA Studio RPC
+    # cormoran main+dya plus the bounded split recovery bridge
     - name: zmk
-      remote: cormoran
-      revision: main+dya
+      url: https://github.com/te9no/zmk
+      revision: 7687cece804d509e70da98e16d963e3f7c88ac71
       import: app/west.yml
+    - name: zmk-module-bt-recovery
+      url: https://github.com/te9no/zmk-module-bt-recovery
+      revision: 7e76381d90856a42e739cebf66752afebbe78748
+      path: modules/zmk-module-bt-recovery
+    # 1200 baud touch enters the bootloader
+    - name: zmk-feature-cdc-acm-bootloader-trigger
+      url: https://github.com/te9no/zmk-feature-cdc-acm-bootloader-trigger
+      revision: 1850754d269aab9ba73e4639371bfe59a4130e65
+      path: modules/zmk-feature-cdc-acm-bootloader-trigger
+    # Settings lookup caches and storage cleanup (experimental)
+    - name: zmk-feature-storage-care
+      url: https://github.com/te9no/zmk-feature-storage-care
+      revision: 3ce60aea91189aba07c8e958bde3bafa634957d7
+      path: modules/zmk-feature-storage-care
     # Trackball driver
     - name: zmk-driver-paw3222
-      remote: sekigon-gonnoc
-    # RGB LED widget (main supports Zephyr 4.1 / xiao_ble naming)
-    - name: zmk-rgbled-widget
-      remote: caksoylar
-    # DYA Studio modules (main = v4-compatible)
-    - name: zmk-module-ble-management
-      remote: cormoran
-    - name: zmk-module-battery-history
-      remote: cormoran
-    - name: zmk-module-settings-rpc
-      remote: cormoran
-    - name: zmk-module-runtime-input-processor
-      remote: cormoran
-    # Typed persistence backend required by runtime-input-processor
-    # since its 2026-07-19 custom-settings-storage merge.
-    - name: zmk-feature-custom-settings
-      remote: cormoran
-    # ---- DYA Studio 2026.08.09.0 feature set (mirrors cormoran's
-    #      zmk-keyboard-dya2 reference config) ----
-    # Fast keymap loading (Studio falls back to official protocol without it)
-    - name: zmk-feature-fast-keymap
-      remote: cormoran
-    # Macro & Combo tab
-    - name: zmk-feature-runtime-combo
-      remote: cormoran
-    - name: zmk-feature-runtime-macro
-      remote: cormoran
-    # Connection tab: OS detection + default-layer selector
-    - name: zmk-feature-os-detection
-      remote: cormoran
-    # NOTE: pinned to the same revision the dya2 reference uses; its main
-    # predates the new Studio's custom-RPC surface.
-    - name: zmk-feature-default-layer
-      remote: cormoran
-      revision: codex/custom-rpc-rewrite
-    # Trackball tab: live sensor streaming
-    - name: zmk-feature-input-stream
-      remote: cormoran
-    # Troubleshooting tab: crash reasons + device info
-    - name: zmk-feature-watchdog
-      remote: cormoran
-    - name: zmk-feature-device-info
-      remote: cormoran
-    # Deadzone input processor
+      url: https://github.com/sekigon-gonnoc/zmk-driver-paw3222
+      revision: df652881be2520bde4f64ab6ca35e4c5708f4f9b
+      path: modules/zmk-driver-paw3222
     - name: zmk-input-processor-deadzone
-      remote: prospector
-    # Prospector
+      url: https://github.com/t-ogura/zmk-input-processor-deadzone
+      revision: 7ae1bcb0d367ad00b7fa8836cf9a9b197d88e555
+      path: modules/zmk-input-processor-deadzone
     - name: prospector-zmk-module
-      remote: prospector
-      revision: main
+      url: https://github.com/t-ogura/prospector-zmk-module
+      revision: 72a71aeea816eb0f86ffc5b108b267076ce5f0af
       path: modules/prospector-zmk-module
+    - name: zmk-rgbled-widget
+      url: https://github.com/caksoylar/zmk-rgbled-widget
+      revision: e6b467792a1dabef8cfa5c9fd26bfefc9c16662b
+      path: modules/zmk-rgbled-widget
+    # DYA Studio: same revisions as our other keyboards
+    - name: zmk-feature-custom-settings
+      url: https://github.com/cormoran/zmk-feature-custom-settings
+      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f
+      path: modules/zmk-feature-custom-settings
+    - name: zmk-module-runtime-input-processor
+      url: https://github.com/te9no/zmk-module-runtime-input-processor
+      revision: 72387b5212264d26d704dbc43c765f6485470a77
+      path: modules/zmk-module-runtime-input-processor
+    - name: zmk-module-ble-management
+      url: https://github.com/cormoran/zmk-module-ble-management
+      revision: 57738cc4fc6ba80e82a7ac57741a0339cb186cd4
+      path: modules/zmk-module-ble-management
+    - name: zmk-module-settings-rpc
+      url: https://github.com/te9no/zmk-module-settings-rpc
+      revision: 083a299dd8d31c275809c5a249b12486be24a7d2
+      path: modules/zmk-module-settings-rpc
+    - name: zmk-feature-runtime-combo
+      url: https://github.com/cormoran/zmk-feature-runtime-combo
+      revision: d9490e7b5d41c516221d131241009e81740efcee
+      path: modules/zmk-feature-runtime-combo
+    - name: zmk-feature-runtime-macro
+      url: https://github.com/cormoran/zmk-feature-runtime-macro
+      revision: 38530962eb7061b60efcb98e84585cfb1f0cb6de
+      path: modules/zmk-feature-runtime-macro
+    - name: zmk-feature-device-info
+      url: https://github.com/cormoran/zmk-feature-device-info
+      revision: 8cedd2dd9f04e19ea5a17b94914dd47a09d8db11
+      path: modules/zmk-feature-device-info
+    - name: zmk-feature-watchdog
+      url: https://github.com/cormoran/zmk-feature-watchdog
+      revision: 84ad14c6c3645dc40b23f45d08ab45418655f912
+      path: modules/zmk-feature-watchdog
+    - name: zmk-feature-input-stream
+      url: https://github.com/cormoran/zmk-feature-input-stream
+      revision: aeb015908a42a7615ccdccc7feb3a10d23132a71
+      path: modules/zmk-feature-input-stream
+    # DYA Studio: used by Aerogu34 only
+    - name: zmk-feature-fast-keymap
+      url: https://github.com/cormoran/zmk-feature-fast-keymap
+      revision: 21d9af3c2ad694f823ad007b361b091c1e366eee
+      path: modules/zmk-feature-fast-keymap
+    - name: zmk-feature-os-detection
+      url: https://github.com/cormoran/zmk-feature-os-detection
+      revision: 3052679f645b8fc1997275c2eaa6b86bdd55ca01
+      path: modules/zmk-feature-os-detection
+    # codex/custom-rpc-rewrite; main predates the custom Studio RPC
+    - name: zmk-feature-default-layer
+      url: https://github.com/cormoran/zmk-feature-default-layer
+      revision: b25cb5b324da2d9bbc84e1877c775f5b2b7c6845
+      path: modules/zmk-feature-default-layer
+    - name: zmk-module-battery-history
+      url: https://github.com/cormoran/zmk-module-battery-history
+      revision: 307755dd2ad4d320e14de162e8e5ef018f29d929
+      path: modules/zmk-module-battery-history
   self:
     path: config
