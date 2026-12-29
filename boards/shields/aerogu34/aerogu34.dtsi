@@ -85,6 +85,11 @@
     };
 };
 
+/* The board enables these on D8-D10 and D4/D5, which are matrix columns and
+ * the trackball bus here. Nothing is connected to either peripheral. */
+&xiao_spi { status = "disabled"; };
+&xiao_i2c { status = "disabled"; };
+
 &pinctrl {
     spi0_default: spi0_default {
         group1 {
